@@ -16,6 +16,8 @@ package config
 
 import (
 	"os"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -144,4 +146,29 @@ func TestDefaultTokenSources(t *testing.T) {
 	// The exact contents and ordering are important, any changes to default
 	// ordering require user notification.
 	assertEqual(t, expctedDefaultTokSrcs, DefaultTokenSources[:])
+}
+
+func TestCreateConfigFile_Private(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("POSIX permissions are not supported on Windows")
+	}
+	dir := filepath.Join(t.TempDir(), "gcloud")
+	path := filepath.Join(dir, expectedFilename)
+	t.Setenv(expectedConfigEnvVar, path)
+
+	f, err := createConfigFile()
+	if err != nil {
+		t.Fatalf("createConfigFile: %v", err)
+	}
+	f.Close()
+
+	for p, want := range map[string]os.FileMode{dir: 0700, path: 0600} {
+		fi, err := os.Stat(p)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := fi.Mode().Perm(); got != want {
+			t.Errorf("mode of %s = %#o, want %#o", p, got, want)
+		}
+	}
 }
