@@ -5,8 +5,8 @@ go 1.27.0
 toolchain go1.27.5
 
 require (
-	cloud.google.com/go/auth v0.24.5
-	github.com/docker/cli v29.10.1+incompatible
+	cloud.google.com/go/auth v0.24.8
+	github.com/docker/cli v29.10.2+incompatible
 	github.com/docker/docker-credential-helpers v0.9.14
 	github.com/golang/mock v1.6.0
 	github.com/google/subcommands v1.2.0
@@ -17,10 +17,10 @@ require (
 
 require (
 	cloud.google.com/go/compute/metadata v0.10.0 // indirect
-	github.com/googleapis/enterprise-certificate-proxy v0.3.25 // indirect
-	github.com/googleapis/gax-go/v2 v2.27.0 // indirect
+	github.com/googleapis/enterprise-certificate-proxy v0.3.26 // indirect
+	github.com/googleapis/gax-go/v2 v2.27.1 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/sirupsen/logrus v1.9.4 // indirect
-	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 	gotest.tools/v3 v3.0.3 // indirect
 )
