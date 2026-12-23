@@ -1,8 +1,8 @@
 module github.com/GoogleCloudPlatform/docker-credential-gcr/v2
 
-go 1.26.0
+go 1.27.0
 
-toolchain go1.26.11
+toolchain go1.27.5
 
 require (
 	cloud.google.com/go/auth v0.24.5
