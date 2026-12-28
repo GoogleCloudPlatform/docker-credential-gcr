@@ -172,3 +172,28 @@ func TestCreateConfigFile_Private(t *testing.T) {
 		}
 	}
 }
+
+func TestResetAll(t *testing.T) {
+	path := filepath.Join(t.TempDir(), expectedFilename)
+	t.Setenv(expectedConfigEnvVar, path)
+	tested, err := LoadUserConfig()
+	if err != nil {
+		t.Fatalf("LoadUserConfig: %v", err)
+	}
+
+	// Nothing has been configured yet, so there is no file to delete.
+	if err := tested.ResetAll(); err != nil {
+		t.Fatalf("ResetAll without a config file: %v", err)
+	}
+
+	if err := tested.SetTokenSources([]string{"gcloud"}); err != nil {
+		t.Fatalf("SetTokenSources: %v", err)
+	}
+	if err := tested.ResetAll(); err != nil {
+		t.Fatalf("ResetAll: %v", err)
+	}
+	if _, err := os.Stat(path); !os.IsNotExist(err) {
+		t.Errorf("Expected %s to be deleted, Stat returned: %v", path, err)
+	}
+	assertEqual(t, expctedDefaultTokSrcs, tested.TokenSources())
+}

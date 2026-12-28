@@ -154,10 +154,13 @@ func (c *configFile) ResetAll() error {
 
 func deleteConfigFile() error {
 	path, err := configPath()
-	if err != nil && !os.IsNotExist(err) {
+	if err != nil {
 		return err
 	}
-	return os.Remove(path)
+	if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	return nil
 }
 
 // createConfigFile creates (or truncates) and returns an os.File for the
